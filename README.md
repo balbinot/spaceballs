@@ -40,7 +40,7 @@ pip install -e .
 | `scan` | `load_patch`, `scan_patch`, `significance`, `plummer_kernel` |
 | `candidates` | `find_candidates`, `refine_candidates`, `galaxy_significance`, `match_known` |
 | `pipeline` | `SearchConfig`, `search_patch`, `search` |
-| `simulate` | `simulate_object` (for injection tests) |
+| `simulate` | `simulate_object` (for injection tests), `simulate_field`, `toy_isochrone` |
 
 ## Example
 
@@ -92,6 +92,21 @@ To look at one patch in detail:
 cands, res = sb.search_patch(stars, patches[0], model, cfg, footprint=fp, return_scan=True)
 plt.imshow(res.zmax(), origin="lower", extent=res.patch.extent)
 ```
+
+## Example notebooks
+
+The notebooks in `examples/` run on simulated stars, with outputs included,
+and need no survey data or isochrone files (`pip install -e ".[examples]"`).
+
+| Notebook | Contents |
+|---|---|
+| [01_method_step_by_step](examples/01_method_step_by_step.ipynb) | One patch from catalogue to candidates: `u`, `b`, the weights, the score map, the scan, the exact likelihood ratio, membership |
+| [02_survey_search](examples/02_survey_search.ipynb) | A survey-style run: error model, footprint with a hole and a shallow corner, tiling, `search`, a galaxy-cluster false positive, injection and recovery |
+| [03_isochrone_families_and_streams](examples/03_isochrone_families_and_streams.ipynb) | Prototype of two extensions: a signal model over a range of metallicities, and oriented kernels for stellar streams |
+
+`simulate_field`, `simulate_object` and `toy_isochrone` make the simulated
+data. `toy_isochrone` is an analytic stand-in for a stellar model, for
+examples and tests only.
 
 ## Candidate table
 
