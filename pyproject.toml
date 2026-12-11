@@ -20,6 +20,7 @@ dependencies = [
 
 [project.optional-dependencies]
 test = ["pytest"]
+examples = ["matplotlib", "jupyter"]
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/spaceballs"]

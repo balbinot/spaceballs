@@ -38,7 +38,7 @@ from .scan import (
     significance,
 )
 from .signal import CMDGrid, SignalModel
-from .simulate import plummer_offsets, simulate_object
+from .simulate import plummer_offsets, simulate_field, simulate_object, toy_isochrone
 
 __version__ = "0.1.0"
 
@@ -71,8 +71,10 @@ __all__ = [
     "search",
     "search_patch",
     "significance",
+    "simulate_field",
     "simulate_object",
     "tangent_expr",
     "tangent_inverse",
     "tangent_plane",
+    "toy_isochrone",
 ]  # fmt: skip

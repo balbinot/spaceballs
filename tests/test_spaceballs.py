@@ -160,3 +160,14 @@ def test_recovers_injected_object(model, field):
     assert m["known"][0] == "fake"
     out = sb.search(stars, model, [patch], cfg, known=known)
     assert out["known"][0] == "fake"
+
+
+def test_simulators(model):
+    lo, hi = sb.toy_isochrone(-2.0), sb.toy_isochrone(-1.0)
+    assert np.all(np.diff(lo.mini) > 0) and np.all(np.diff(hi.mini) > 0)
+    assert hi.color[59] > lo.color[59] and hi.mag1[59] > lo.mag1[59]  # redder, fainter turn-off
+    df = sb.simulate_field(2000, 1.0, model.grid, LON0, LAT0, rng=0)
+    assert df.columns == ["ra", "dec", "color", "mag"] and df.height == 2000
+    xi, eta = sb.tangent_plane(df["ra"].to_numpy(), df["dec"].to_numpy(), LON0, LAT0)
+    assert np.abs(xi).max() <= 1.0 and np.abs(eta).max() <= 1.0
+    assert df["mag"].min() >= model.grid.mag_range[0] and df["mag"].max() <= model.grid.mag_range[1]
